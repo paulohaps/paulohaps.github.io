@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roteamento estático ou dinâmico</title>
+<meta name="description" content="Quando usar rotas estáticas, quando usar protocolos dinâmicos como OSPF e como o roteador escolhe entre as duas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* modelo de artigo: coluna de leitura de 700px, mesmo visual do portfólio */
+:root{
+  --bg:#0a0e14; --panel:#10161f; --panel2:#141c27; --ink:#e6edf6; --muted:#8a97a8; --line:#1f2a38;
+  --blue:#4c8dff; --cyan:#22d3ee;
+  --sans:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.75}
+a{color:var(--cyan);text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.bar{border-bottom:1px solid var(--line)}
+.bar-in{max-width:700px;margin:0 auto;padding:14px 20px;font-family:var(--mono);font-size:14px}
+.bar a{color:var(--muted);text-decoration:none}
+.bar a:hover{color:var(--cyan)}
+main{max-width:700px;margin:0 auto;padding:48px 20px 72px}
+.meta{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin:0 0 14px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.lead{color:var(--muted);font-size:20px;margin:0 0 36px}
+h2{font-size:24px;letter-spacing:-.01em;margin:44px 0 12px;line-height:1.25}
+p{margin:0 0 18px}
+ul{margin:0 0 18px;padding-left:22px}
+li{margin-bottom:6px}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;margin:0 0 20px;font-size:14px;line-height:1.6}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.tbl{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:16px;line-height:1.5}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted);background:var(--panel)}
+tr:last-child td{border-bottom:0}
+.note{border-left:3px solid var(--cyan);background:var(--panel);padding:14px 18px;border-radius:0 10px 10px 0;margin:0 0 20px}
+.note p{margin:0}
+footer{max-width:700px;margin:0 auto;padding:24px 20px 56px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in"><a href="../index.html#artigos">&larr; voltar ao portfólio</a></div></div>
+<main>
+  <p class="meta">roteamento · fundamentos · 6 min de leitura</p>
+  <h1>Roteamento estático ou dinâmico: quando usar cada um</h1>
+  <p class="lead">As duas formas de ensinar um roteador a chegar a uma rede, o que cada uma custa e como o equipamento decide quando as duas existem ao mesmo tempo.</p>
+
+  <h2>O que o roteador precisa saber</h2>
+  <p>Para encaminhar um pacote, o roteador consulta a tabela de rotas e procura o destino. Cada entrada diz basicamente isto: para chegar à rede X, envie o pacote para o próximo salto Y. A pergunta é como essas entradas chegam à tabela. Há duas respostas: alguém escreve à mão (rota estática) ou os roteadores trocam informações entre si (roteamento dinâmico).</p>
+
+  <h2>Roteamento estático</h2>
+  <p>A rota é configurada manualmente. O roteador não verifica se o caminho continua funcionando, apenas aplica o que foi escrito.</p>
+  <ul>
+    <li><strong>Vantagens:</strong> simples de entender, comportamento previsível, nenhum tráfego de controle na rede e pouco consumo de CPU e memória.</li>
+    <li><strong>Limites:</strong> não reage a falhas por conta própria. Se o próximo salto cair, a rota continua na tabela. E o trabalho cresce a cada rede nova, porque cada roteador precisa ser ajustado.</li>
+  </ul>
+
+  <h2>Roteamento dinâmico</h2>
+  <p>Os roteadores rodam um protocolo (OSPF, BGP, RIP, IS-IS) e anunciam entre si as redes que conhecem. Quando um enlace cai, o protocolo percebe, recalcula e passa a usar outro caminho.</p>
+  <ul>
+    <li><strong>Vantagens:</strong> se adapta a falhas, escala melhor e reduz a configuração manual quando a rede cresce.</li>
+    <li><strong>Custos:</strong> configuração mais elaborada, consumo de recursos, tempo de convergência após uma mudança e mais pontos a proteger, como a autenticação entre vizinhos.</li>
+  </ul>
+
+  <h2>Comparação</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Critério</th><th>Estático</th><th>Dinâmico</th></tr></thead>
+      <tbody>
+        <tr><td>Configuração</td><td>Manual, em cada roteador</td><td>Protocolo configurado uma vez</td></tr>
+        <tr><td>Reação a falhas</td><td>Nenhuma por conta própria</td><td>Recalcula o caminho</td></tr>
+        <tr><td>Consumo de recursos</td><td>Mínimo</td><td>Maior (CPU, memória, banda de controle)</td></tr>
+        <tr><td>Crescimento da rede</td><td>Difícil de manter</td><td>Escala melhor</td></tr>
+        <tr><td>Previsibilidade</td><td>Total</td><td>Depende do protocolo e da topologia</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Como o roteador escolhe entre elas</h2>
+  <p>Quando mais de uma rota serve para o mesmo destino, a decisão segue esta ordem:</p>
+  <ul>
+    <li><strong>Prefixo mais específico.</strong> Uma rota para <code>10.0.5.0/24</code> vence uma rota para <code>10.0.0.0/16</code>, mesmo que a outra seja de um protocolo preferido.</li>
+    <li><strong>Distância administrativa.</strong> Entre rotas para o mesmo prefixo de origens diferentes, vence a de menor valor. Valores comuns: rede conectada 0, estática 1, eBGP 20, OSPF 110, RIP 120. Podem variar conforme o fabricante.</li>
+    <li><strong>Métrica.</strong> Dentro do mesmo protocolo, vence o menor custo.</li>
+  </ul>
+  <p>A distância administrativa abre uma técnica muito usada: a <strong>rota estática flutuante</strong>. Você cria uma rota estática com distância maior que a do protocolo dinâmico. Ela fica reserva na configuração e só entra na tabela quando a rota dinâmica desaparece.</p>
+
+  <h2>Exemplo em MikroTik (RouterOS 7)</h2>
+  <p>Rota estática padrão pelo enlace principal e uma rota de reserva com distância maior:</p>
+<pre><code>/ip route add dst-address=0.0.0.0/0 gateway=10.0.1.1
+/ip route add dst-address=0.0.0.0/0 gateway=10.0.2.1 distance=200</code></pre>
+  <p>OSPF básico, anunciando a rede do enlace:</p>
+<pre><code>/routing ospf instance add name=ospf1 version=2 router-id=1.1.1.1
+/routing ospf area add name=backbone area-id=0.0.0.0 instance=ospf1
+/routing ospf interface-template add area=backbone networks=10.0.0.0/30</code></pre>
+  <div class="note"><p>A sintaxe muda entre versões do RouterOS. Confira sempre na documentação oficial da versão que você usa.</p></div>
+
+  <h2>Regra prática</h2>
+  <ul>
+    <li><strong>Estático</strong> quando há poucos destinos e um único caminho, como uma filial com uma só saída ou a rota padrão para a internet.</li>
+    <li><strong>Dinâmico</strong> quando há vários caminhos, necessidade de redundância ou uma rede que muda com frequência.</li>
+    <li><strong>Os dois juntos</strong> é o cenário mais comum: protocolo dinâmico dentro da rede e rotas estáticas nas bordas, com rotas flutuantes como reserva.</li>
+  </ul>
+
+  <h2>Erros comuns</h2>
+  <ul>
+    <li>Criar a rota de ida e esquecer a de volta. O pacote chega, a resposta não.</li>
+    <li>Apontar a rota estática para uma interface ou salto que não é alcançável.</li>
+    <li>Anunciar no protocolo dinâmico redes que não deveriam sair dali.</li>
+    <li>Não conferir a tabela de rotas depois de mudar. O comando existe para isso: <code>/ip route print</code> no MikroTik, <code>get router info routing-table all</code> no FortiGate.</li>
+  </ul>
+
+  <h2>Para fechar</h2>
+  <p>Estático e dinâmico não competem, cada um resolve um tipo de problema. Entender a ordem de decisão do roteador (prefixo, distância e métrica) ajuda a prever o caminho de um pacote e a achar o motivo quando ele vai por onde não devia.</p>
+</main>
+<footer>Paulo Henrique Alves Peixoto Soares · Ji-Paraná, RO</footer>
+</body>
+</html>

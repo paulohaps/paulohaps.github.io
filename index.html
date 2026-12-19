@@ -310,10 +310,18 @@ a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4
 <section class="sec" id="artigos">
   <h2>Artigos e laboratórios</h2>
   <p class="sub">Roteiros de laboratório e textos técnicos sobre redes.</p>
-  <div class="empty">
-    <h3>Em breve</h3>
-    <p>Os primeiros textos vão tratar de roteamento, FortiGate, troubleshooting e automação de redes.</p>
-  </div>
+  <style>
+  .post{display:block;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;color:var(--ink)}
+  .post:hover{border-color:var(--cyan)}
+  .post small{display:block;font-family:var(--mono);font-size:12px;color:var(--cyan);margin-bottom:8px}
+  .post h3{font-size:20px;font-weight:600;margin-bottom:8px}
+  .post p{color:var(--muted);font-size:16px}
+  </style>
+  <a class="post" href="artigos/roteamento-estatico-ou-dinamico.html">
+    <small>roteamento · fundamentos</small>
+    <h3>Roteamento estático ou dinâmico: quando usar cada um</h3>
+    <p>As duas formas de ensinar um roteador a chegar a uma rede e como ele decide quando as duas existem.</p>
+  </a>
 </section>
 
 <style>
