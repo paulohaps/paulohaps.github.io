@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paulo Henrique Soares</title>
+<meta name="claude:search" content="Portfólio profissional de um técnico de infraestrutura de TI focado em redes corporativas, firewalls e segurança de redes. Mostra perfil, tecnologias separadas entre prática profissional e estudo, linha do tempo, projetos com diagramas de topologia, artigos e contato. Tema escuro com detalhes em azul e ciano, responsivo e minimalista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: coluna única centrada (max 1000px), seções separadas por linhas finas, diagramas em SVG */
+:root{
+  --bg:#0a0e14; --panel:#10161f; --panel2:#141c27; --ink:#e6edf6; --muted:#8a97a8; --line:#1f2a38;
+  --blue:#4c8dff; --cyan:#22d3ee; --green:#34d399;
+  --sans:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.15}
+p{margin:0}
+a{color:var(--cyan);text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.logo{font-family:var(--mono);font-size:14px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--cyan);font-weight:500}
+.links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:var(--cyan)}
+</style>
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#topo"><b>&gt;</b> paulo.soares</a>
+    <nav class="links" aria-label="Seções">
+      <a href="#perfil">Perfil</a><a href="#tecnologias">Tecnologias</a><a href="#trajetoria">Trajetória</a><a href="#projetos">Projetos</a><a href="#artigos">Artigos</a><a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{max-width:1000px;margin:0 auto;padding:72px 20px 56px}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--cyan);margin-bottom:18px}
+.hero h1{font-size:clamp(34px,7vw,64px);font-weight:700;letter-spacing:-.03em;max-width:14ch}
+.hero h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:22px;max-width:56ch;color:var(--muted);font-size:clamp(17px,2.4vw,20px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font-family:var(--mono);font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.main{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#06101c}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.ghost:hover{border-color:var(--cyan)}
+</style>
+<section class="hero" id="topo">
+  <p class="eyebrow">// infraestrutura de TI · redes · segurança</p>
+  <h1>Paulo Henrique <span>Alves Peixoto Soares</span></h1>
+  <p class="lead">Técnico de Infraestrutura de TI na Credisis Central, no setor financeiro. Trabalho com redes corporativas, firewalls e segurança de redes.</p>
+  <div class="chips">
+    <span class="chip">Ji-Paraná, RO · Brasil</span>
+    <span class="chip">Redes de Computadores · UniCesumar (cursando)</span>
+  </div>
+  <div class="actions">
+    <a class="btn main" href="#projetos">Ver projetos</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/paulo-henrique-soares-945abb235">LinkedIn</a>
+  </div>
+</section>
+
+<style>
+.sec{max-width:1000px;margin:0 auto;padding:56px 20px;border-top:1px solid var(--line)}
+.sec>h2{font-size:clamp(24px,4vw,32px);font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
+.sec>.sub{color:var(--muted);max-width:60ch;margin-bottom:30px}
+.sec>h2::before{content:"";display:block;width:28px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));margin-bottom:16px}
+</style>
+<section class="sec" id="perfil">
+  <h2>Perfil</h2>
+  <p class="sub">Infraestrutura de TI, redes corporativas, firewalls e segurança de redes.</p>
+  <style>
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+  .about p+p{margin-top:14px}
+  .facts{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;align-content:start}
+  .facts dt{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .facts dd{margin:2px 0 0}
+  @media(max-width:760px){.about{grid-template-columns:1fr}}
+  </style>
+  <div class="about">
+    <div>
+      <p>Atuo na equipe de redes e firewalls de uma instituição do setor financeiro, com atividades de conectividade, segurança, monitoramento e troubleshooting.</p>
+      <p>Antes disso, passei por suporte técnico externo e análise operacional em telecomunicações. Essa base me deu o hábito de investigar a causa dos problemas, não só o sintoma.</p>
+      <p>Meu objetivo é evoluir em infraestrutura e segurança de redes, aprofundando Fortinet, roteamento avançado, automação e inteligência artificial aplicada a operações de rede.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>cargo atual</dt><dd>Técnico de Infraestrutura de TI</dd></div>
+      <div><dt>empresa</dt><dd>Credisis Central</dd></div>
+      <div><dt>formação</dt><dd>Redes de Computadores, UniCesumar (cursando)</dd></div>
+      <div><dt>local</dt><dd>Ji-Paraná, Rondônia</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:26px;font-size:14px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.group{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.group h3{font-size:16px;font-weight:600;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px;padding:0;list-style:none}
+.tags:last-child{margin-bottom:0}
+.tags li{font-family:var(--mono);font-size:12.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:var(--ink)}
+.tags.pro li{border-color:color-mix(in srgb,var(--green) 55%,var(--line));background:color-mix(in srgb,var(--green) 8%,transparent)}
+.tags.lab li{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.mini{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:0 0 8px}
+</style>
+<section class="sec" id="tecnologias">
+  <h2>Tecnologias</h2>
+  <p class="sub">Separei o que uso no trabalho do que está em laboratório ou em estudo.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--green)"></i>Uso profissional</span>
+    <span><i class="dot" style="background:var(--blue)"></i>Laboratório e estudo</span>
+  </div>
+  <div class="tech">
+    <div class="group">
+      <h3>Redes e infraestrutura</h3>
+      <p class="mini">uso profissional</p>
+      <ul class="tags pro"><li>TCP/IP</li><li>IPv4 e subnetting</li><li>VLANs, trunk e LACP</li><li>Switching Huawei</li><li>Roteamento estático</li><li>DNS, DHCP e NAT</li></ul>
+      <p class="mini">laboratório e estudo</p>
+      <ul class="tags lab"><li>Switching MikroTik</li><li>OSPF</li><li>BGP</li></ul>
+    </div>
+    <div class="group">
+      <h3>Segurança de redes</h3>
+      <p class="mini">uso profissional</p>
+      <ul class="tags pro"><li>FortiGate</li><li>FortiManager</li><li>FortiAnalyzer</li><li>FortiNAC</li><li>FortiClient e FortiEMS</li><li>VPN IPsec</li><li>Segmentação de redes</li><li>Políticas de firewall</li></ul>
+      <p class="mini">laboratório e estudo</p>
+      <ul class="tags lab"><li>LDAP</li><li>RADIUS</li><li>802.1X</li></ul>
+    </div>
+    <div class="group">
+      <h3>Monitoramento e automação</h3>
+      <p class="mini">uso profissional</p>
+      <ul class="tags pro"><li>Zabbix</li></ul>
+      <p class="mini">laboratório e estudo</p>
+      <ul class="tags lab"><li>Linux</li><li>Docker</li><li>WireGuard</li><li>IA aplicada à infraestrutura</li><li>Integrações via API e MCP</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl>li{position:relative;padding:0 0 34px 28px;border-left:1px solid var(--line);margin-left:6px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.tl>li.now::before{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 22%,transparent)}
+.when{font-family:var(--mono);font-size:12.5px;color:var(--cyan)}
+.tl h3{font-size:19px;font-weight:600;margin:4px 0 8px}
+.tl p{color:var(--muted);max-width:62ch}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0;padding:0;list-style:none}
+.steps li{font-size:13.5px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.steps li+li::before{content:"→ ";color:var(--cyan)}
+</style>
+<section class="sec" id="trajetoria">
+  <h2>Trajetória</h2>
+  <p class="sub">Da telecomunicação à infraestrutura do setor financeiro.</p>
+  <ol class="tl">
+    <li class="now">
+      <span class="when">Setembro de 2026 — presente</span>
+      <h3>Técnico de Infraestrutura de TI · Credisis Central</h3>
+      <p>Infraestrutura de TI no setor financeiro, na equipe de redes e firewalls. Atividades de conectividade, segurança, monitoramento e troubleshooting.</p>
+    </li>
+    <li>
+      <span class="when">2025 — 2026</span>
+      <h3>UNI Internet</h3>
+      <p>Evolução por duas áreas, com experiência em telecomunicações, atendimento técnico, resolução de problemas, indicadores operacionais, SLA, produtividade e melhoria de processos.</p>
+      <ul class="steps"><li>Suporte técnico externo</li><li>Análise operacional</li></ul>
+    </li>
+    <li>
+      <span class="when">Em andamento</span>
+      <h3>Redes de Computadores · UniCesumar</h3>
+      <p>Graduação em curso.</p>
+    </li>
+  </ol>
+</section>
+
+<style>
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px;display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:center}
+.proj h3{font-size:20px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.proj p{margin-top:10px;color:var(--muted);font-size:16px}
+.badge{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 50%,var(--line));border-radius:999px;padding:2px 9px}
+.stack{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none}
+.stack li{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:5px;padding:2px 8px;background:var(--panel2)}
+.diagram{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:420px;height:auto}
+.cap{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+@media(max-width:820px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="projetos">
+  <h2>Projetos pessoais</h2>
+  <p class="sub">Projetos feitos fora do ambiente de trabalho. Os diagramas são esquemáticos.</p>
+
+  <article class="proj">
+    <div>
+      <h3>Infraestrutura de rede multissite</h3>
+      <p>Rede privada que interliga quatro localidades com MikroTik, WireGuard e OSPF, com rotas redundantes.</p>
+      <ul class="stack"><li>MikroTik</li><li>WireGuard</li><li>OSPF</li></ul>
+    </div>
+    <figure class="diagram" style="margin:0">
+      <svg viewBox="0 0 520 280" role="img" aria-label="Quatro sites ligados em anel por túneis WireGuard, com OSPF e rota redundante">
+        <g stroke="#4c8dff" stroke-width="2" fill="none">
+          <line x1="130" y1="70" x2="390" y2="70"/>
+          <line x1="390" y1="70" x2="390" y2="210"/>
+          <line x1="390" y1="210" x2="130" y2="210"/>
+          <line x1="130" y1="210" x2="130" y2="70"/>
+        </g>
+        <g stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5 5" fill="none">
+          <line x1="130" y1="70" x2="390" y2="210"/>
+          <line x1="390" y1="70" x2="130" y2="210"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#8a97a8" text-anchor="middle">
+          <text x="260" y="60">WireGuard</text>
+          <text x="260" y="232">WireGuard</text>
+          <text x="262" y="146" fill="#22d3ee">rota redundante · OSPF</text>
+        </g>
+        <g font-family="Manrope, sans-serif" font-size="14" font-weight="600" fill="#e6edf6" text-anchor="middle">
+          <rect x="82" y="46" width="96" height="48" rx="10" fill="#141c27" stroke="#2a3a4e"/><text x="130" y="68">Site A</text><text x="130" y="85" font-size="10.5" font-weight="400" fill="#8a97a8">MikroTik</text>
+          <rect x="342" y="46" width="96" height="48" rx="10" fill="#141c27" stroke="#2a3a4e"/><text x="390" y="68">Site B</text><text x="390" y="85" font-size="10.5" font-weight="400" fill="#8a97a8">MikroTik</text>
+          <rect x="342" y="186" width="96" height="48" rx="10" fill="#141c27" stroke="#2a3a4e"/><text x="390" y="208">Site C</text><text x="390" y="225" font-size="10.5" font-weight="400" fill="#8a97a8">MikroTik</text>
+          <rect x="82" y="186" width="96" height="48" rx="10" fill="#141c27" stroke="#2a3a4e"/><text x="130" y="208">Site D</text><text x="130" y="225" font-size="10.5" font-weight="400" fill="#8a97a8">MikroTik</text>
+        </g>
+      </svg>
+      <figcaption class="cap">topologia · 4 localidades</figcaption>
+    </figure>
+  </article>
+
+  <article class="proj">
+    <div>
+      <h3>Laboratório de redes corporativas</h3>
+      <p>Ambiente virtualizado em EVE-NG para estudar FortiGate, Huawei, switching, roteamento, segurança e troubleshooting.</p>
+      <ul class="stack"><li>EVE-NG</li><li>FortiGate</li><li>Huawei</li></ul>
+    </div>
+    <figure class="diagram" style="margin:0">
+      <svg viewBox="0 0 520 280" role="img" aria-label="Laboratório com firewall FortiGate, switch Huawei e três segmentos de rede">
+        <g stroke="#4c8dff" stroke-width="2" fill="none">
+          <line x1="110" y1="140" x2="150" y2="140"/>
+          <line x1="250" y1="140" x2="290" y2="140"/>
+          <line x1="370" y1="140" x2="410" y2="70"/>
+          <line x1="370" y1="140" x2="410" y2="140"/>
+          <line x1="370" y1="140" x2="410" y2="210"/>
+        </g>
+        <g font-family="Manrope, sans-serif" font-size="14" font-weight="600" fill="#e6edf6" text-anchor="middle">
+          <rect x="20" y="118" width="90" height="44" rx="22" fill="#141c27" stroke="#2a3a4e"/><text x="65" y="145">WAN</text>
+          <rect x="150" y="112" width="100" height="56" rx="10" fill="#141c27" stroke="#22d3ee"/><text x="200" y="136">FortiGate</text><text x="200" y="153" font-size="10.5" font-weight="400" fill="#8a97a8">firewall</text>
+          <rect x="290" y="112" width="80" height="56" rx="10" fill="#141c27" stroke="#2a3a4e"/><text x="330" y="136">Huawei</text><text x="330" y="153" font-size="10.5" font-weight="400" fill="#8a97a8">switch</text>
+          <rect x="410" y="52" width="92" height="36" rx="8" fill="#141c27" stroke="#2a3a4e"/><text x="456" y="75" font-size="12.5">Segmento 1</text>
+          <rect x="410" y="122" width="92" height="36" rx="8" fill="#141c27" stroke="#2a3a4e"/><text x="456" y="145" font-size="12.5">Segmento 2</text>
+          <rect x="410" y="192" width="92" height="36" rx="8" fill="#141c27" stroke="#2a3a4e"/><text x="456" y="215" font-size="12.5">Segmento 3</text>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#8a97a8" text-anchor="middle">
+          <text x="270" y="104" fill="#22d3ee">trunk · VLANs</text>
+        </g>
+      </svg>
+      <figcaption class="cap">topologia · laboratório EVE-NG</figcaption>
+    </figure>
+  </article>
+
+</section>
+
+<style>
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:26px;max-width:640px}
+.empty h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.empty p{color:var(--muted)}
+</style>
+<section class="sec" id="artigos">
+  <h2>Artigos e laboratórios</h2>
+  <p class="sub">Roteiros de laboratório e textos técnicos sobre redes.</p>
+  <div class="empty">
+    <h3>Em breve</h3>
+    <p>Os primeiros textos vão tratar de roteamento, FortiGate, troubleshooting e automação de redes.</p>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:760px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink);display:block}
+a.c:hover{border-color:var(--cyan)}
+.c small{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:4px}
+.c.off{opacity:.55}
+footer{max-width:1000px;margin:0 auto;padding:30px 20px 56px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+</style>
+<section class="sec" id="contato">
+  <h2>Contato</h2>
+  <p class="sub">Aberto a conversar sobre redes, segurança e automação.</p>
+  <div class="contact">
+    <a class="c" href="https://www.linkedin.com/in/paulo-henrique-soares-945abb235"><small>linkedin</small>Paulo Henrique Soares</a>
+    <a class="c" href="https://github.com/paulohaps"><small>github</small>github.com/paulohaps</a>
+    <a class="c" href="mailto:paulomdohenrique123@gmail.com"><small>e-mail</small>paulomdohenrique123@gmail.com</a>
+  </div>
+</section>
+<footer>Paulo Henrique Alves Peixoto Soares · Ji-Paraná, RO</footer>
+
+</body>
+</html>
